@@ -1,0 +1,18 @@
+# Ignora a pasta de dependências local. Elas serão instaladas DENTRO do container.
+node_modules
+
+# Ignora logs de debug do npm
+npm-debug.log
+
+# Ignora os próprios arquivos do Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Ignora pastas de dados gerados localmente (se existirem)
+uploads
+converted
+
+# Ignora arquivos de versionamento
+.git
+.gitignore

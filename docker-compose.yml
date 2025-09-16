@@ -1,0 +1,28 @@
+# Define a versão do Docker Compose a ser usada.
+version: '3.8'
+
+# Define os serviços (containers) que compõem nossa aplicação.
+services:
+  # Damos um nome ao nosso serviço.
+  media-converter:
+    # 'build: .' instrui o Compose a construir a imagem usando o Dockerfile no diretório atual.
+    build: .
+    # Define um nome para o container para fácil identificação.
+    container_name: media_converter_app
+    # Mapeia a porta 3000 do seu computador (host) para a porta 3000 do container.
+    # Isso permite que você acesse a aplicação em http://localhost:3000.
+    ports:
+      - "3000:3000"
+    # 'volumes' são usados para persistir dados, mesmo que o container seja removido.
+    # Criamos "volumes nomeados" para as pastas de uploads e de arquivos convertidos.
+    # Isso garante que seus arquivos não sejam perdidos ao reiniciar o container.
+    volumes:
+      - uploads-data:/app/uploads
+      - converted-data:/app/converted
+    # Garante que o container reinicie automaticamente em caso de falha.
+    restart: unless-stopped
+
+# Declara os volumes nomeados que usamos acima. O Docker gerencia o local físico desses volumes.
+volumes:
+  uploads-data:
+  converted-data:
